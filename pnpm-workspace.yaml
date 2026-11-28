@@ -59,3 +59,5 @@ overrides:
   # override it to the same pinned version used everywhere else.
   '@esbuild-kit/esm-loader': 'npm:tsx@^4.21.0'
   esbuild: '0.27.3'
+onlyBuiltDependencies:
+  - esbuild

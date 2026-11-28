@@ -34,7 +34,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (!authenticated) return;
-    const h = token() ? { Authorization: `Bearer ${token()}` } : {};
+    const h: Record<string, string> = token() ? { Authorization: `Bearer ${token()}` } : {};
     Promise.allSettled([
       fetchTeachers(),
       fetch(`${BASE}/students/stats`, { headers: h }).then((r) => r.json()),

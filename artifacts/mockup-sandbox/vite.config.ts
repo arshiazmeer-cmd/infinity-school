@@ -5,27 +5,18 @@ import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { mockupPreviewPlugin } from "./mockupPreviewPlugin";
 
+// PORT is provided by the hosting platform at runtime. During production
+// builds it may be absent, so use Vite's standard development/preview fallback.
 const rawPort = process.env.PORT;
-
-if (!rawPort) {
-  throw new Error(
-    "PORT environment variable is required but was not provided.",
-  );
-}
-
-const port = Number(rawPort);
+const port = rawPort ? Number(rawPort) : 5000;
 
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-const basePath = process.env.BASE_PATH;
-
-if (!basePath) {
-  throw new Error(
-    "BASE_PATH environment variable is required but was not provided.",
-  );
-}
+// This workspace package is also built in CI/Hostinger environments where
+// BASE_PATH may not be configured. Serve from the domain root by default.
+const basePath = process.env.BASE_PATH || "/";
 
 export default defineConfig({
   base: basePath,

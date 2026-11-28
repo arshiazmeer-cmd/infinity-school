@@ -42,14 +42,14 @@ autoInstallPeers: false
 # here are permitted. Add a package here only when it needs to
 # compile a native binary or download a platform-specific artifact.
 # ──────────────────────────────────────────────────────────────────
-onlyBuiltDependencies:
-  - '@swc/core'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - lightningcss
-  - msw
-  - rollup
-  - unrs-resolver
+allowBuilds:
+  '@swc/core': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lightningcss: true
+  msw: true
+  rollup: true
+  unrs-resolver: true
 
 
 # ──────────────────────────────────────────────────────────────────

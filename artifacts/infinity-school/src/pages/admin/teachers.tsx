@@ -61,7 +61,7 @@ function TeacherForm({
   isAdd,
 }: {
   initial?: Teacher;
-  onSave: (data: any) => Promise<void>;
+  onSave: (data: any) => Promise<unknown>;
   onClose: () => void;
   isAdd: boolean;
 }) {
@@ -147,7 +147,7 @@ function TeacherForm({
 }
 
 // ── Reset password form ───────────────────────────────────────────────────────
-function ResetPasswordForm({ teacher, onClose, onReset }: { teacher: Teacher; onClose: () => void; onReset: (pw: string) => Promise<void> }) {
+function ResetPasswordForm({ teacher, onClose, onReset }: { teacher: Teacher; onClose: () => void; onReset: (pw: string) => Promise<unknown> }) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [showPw, setShowPw] = useState(false);

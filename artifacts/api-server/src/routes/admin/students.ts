@@ -111,7 +111,7 @@ router.get("/stats", async (_req, res) => {
 
 // GET /api/admin/students/:id
 router.get("/:id", async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, 10);
   try {
     const [student] = await db.select().from(studentsTable).where(eq(studentsTable.id, id));
     if (!student) { res.status(404).json({ error: "Student not found" }); return; }
@@ -152,7 +152,7 @@ router.post("/", upload.single("photo"), async (req, res) => {
 
 // PUT /api/admin/students/:id
 router.put("/:id", upload.single("photo"), async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, 10);
   const data = req.body as Record<string, string>;
   const updates: Record<string, unknown> = { ...data, updatedAt: new Date() };
   if (req.file) updates.photoUrl = `/api/uploads/${req.file.filename}`;
@@ -174,7 +174,7 @@ router.put("/:id", upload.single("photo"), async (req, res) => {
 
 // DELETE /api/admin/students/:id
 router.delete("/:id", async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, 10);
   try {
     const [student] = await db.select({ photoUrl: studentsTable.photoUrl })
       .from(studentsTable).where(eq(studentsTable.id, id));

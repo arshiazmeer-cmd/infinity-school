@@ -12,7 +12,7 @@ import {
 
 const API = `${import.meta.env.BASE_URL}api/teacher`.replace(/\/+/g, "/").replace(/\/$/, "");
 function token() { return localStorage.getItem("teacher_token"); }
-const h = () => (token() ? { Authorization: `Bearer ${token()}` } : {});
+const h = (): Record<string, string> => (token() ? { Authorization: `Bearer ${token()}` } : {});
 
 interface TimetableSlot { id: number; dayOfWeek: string; periodNumber: number; subject: string; className: string; section: string; startTime: string; endTime: string; }
 interface TeacherTask { id: number; taskType: string; title: string; status: string; dueDate: string | null; }

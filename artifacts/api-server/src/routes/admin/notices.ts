@@ -85,7 +85,7 @@ router.post("/", upload.single("file"), async (req, res) => {
 
 // PUT /api/admin/notices/:id
 router.put("/:id", upload.single("file"), async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, 10);
   const { title, content, postedBy, publishDate, expiryDate } = req.body as {
     title?: string;
     content?: string;
@@ -128,7 +128,7 @@ router.put("/:id", upload.single("file"), async (req, res) => {
 
 // DELETE /api/admin/notices/:id
 router.delete("/:id", async (req, res) => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, 10);
   try {
     const [notice] = await db.select().from(noticesTable).where(eq(noticesTable.id, id));
     if (notice?.fileUrl) {

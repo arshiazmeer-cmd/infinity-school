@@ -51,14 +51,6 @@ onlyBuiltDependencies:
   - rollup
   - unrs-resolver
 
-  allowBuilds:
-  '@swc/core': true
-  '@tailwindcss/oxide': true
-  esbuild: true
-  lightningcss: true
-  msw: true
-  rollup: true
-  unrs-resolver: true
 
 # ──────────────────────────────────────────────────────────────────
 # Version overrides

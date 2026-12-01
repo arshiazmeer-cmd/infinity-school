@@ -4,11 +4,8 @@ packages:
   - lib/integrations/*
   - scripts
 
-# ──────────────────────────────────────────────────────────────────
-# Shared dependency version catalog (used with "catalog:" in package.json)
-# ──────────────────────────────────────────────────────────────────
+# Shared dependency version catalog
 catalog:
-  # Replit dev plugins – installed but only activated when REPL_ID is set
   '@replit/vite-plugin-cartographer': ^0.5.21
   '@replit/vite-plugin-dev-banner': ^0.1.1
   '@replit/vite-plugin-runtime-error-modal': ^0.0.6
@@ -36,12 +33,7 @@ catalog:
 
 autoInstallPeers: false
 
-# ──────────────────────────────────────────────────────────────────
 # Packages allowed to run postinstall / build scripts.
-# pnpm v9+ blocks all build scripts by default; only those listed
-# here are permitted. Add a package here only when it needs to
-# compile a native binary or download a platform-specific artifact.
-# ──────────────────────────────────────────────────────────────────
 allowBuilds:
   '@swc/core': true
   '@tailwindcss/oxide': true
@@ -51,12 +43,10 @@ allowBuilds:
   rollup: true
   unrs-resolver: true
 
-
-# ──────────────────────────────────────────────────────────────────
-# Version overrides
-# ──────────────────────────────────────────────────────────────────
+# Security overrides for transitive dependencies.
 overrides:
-  # drizzle-kit depends on an older esbuild version with known vulnerabilities;
-  # override it to the same pinned version used everywhere else.
   '@esbuild-kit/esm-loader': 'npm:tsx@^4.21.0'
   esbuild: '0.27.3'
+  cross-spawn: '7.1.0'
+  proxy-addr: '2.0.8'
+  orval: '8.22.0'
